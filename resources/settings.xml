@@ -111,5 +111,45 @@
                 </setting>
             </group>
         </category>
+        <category id="32030" label="32030">
+            <group id="1" label="">
+                <setting id="ha-door-enabled" type="boolean" label="32031" help="32032">
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="ha-url" type="string" label="32033" help="32034">
+                    <default>http://homeassistant.local:8123</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="ha-door-enabled" operator="is">true</dependency>
+                    </dependencies>
+                    <control type="edit" format="string"/>
+                </setting>
+                <setting id="ha-token" type="string" label="32035" help="32036">
+                    <default/>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="ha-door-enabled" operator="is">true</dependency>
+                    </dependencies>
+                    <control type="edit" format="string">
+                        <hidden>true</hidden>
+                    </control>
+                </setting>
+                <setting id="ha-door" type="string" label="32037" help="32038">
+                    <default/>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="ha-door-enabled" operator="is">true</dependency>
+                    </dependencies>
+                    <control type="edit" format="string"/>
+                </setting>
+            </group>
+        </category>
     </section>
 </settings>

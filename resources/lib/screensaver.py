@@ -18,6 +18,7 @@ import xbmcgui
 import xbmcaddon
 import xbmcvfs
 from . import kodiutils
+from .doormonitor import DoorMonitor
 from random import randint, shuffle
 from .screensaverutils import ScreenSaverUtils
 
@@ -78,6 +79,7 @@ class Kaster(xbmcgui.WindowXMLDialog):
         self.online_checks_disabled = False
         self.online_disabled_at = 0.0
         self.no_sources_shown = False
+        self.door_monitor = None
         self.set_property()
         self.utils = ScreenSaverUtils()
 
@@ -90,6 +92,8 @@ class Kaster(xbmcgui.WindowXMLDialog):
         self.metadata_line2 = self.getControl(32503)
         self.metadata_line3 = self.getControl(32504)
         self.no_sources_label = self.getControl(32505)
+
+        self._start_door_monitor()
 
         # Start the image display loop; it loads images on its first pass.
         if self.exit_monitor:
@@ -198,6 +202,17 @@ class Kaster(xbmcgui.WindowXMLDialog):
                 self._wait(kodiutils.get_setting_as_int("wait-time-before-changing-image"))
                 if not self._isactive or self.exit_monitor.abortRequested():
                     break
+
+    def _start_door_monitor(self):
+        """Follow the configured Home Assistant door, if enabled."""
+        if not kodiutils.get_setting_as_bool("ha-door-enabled"):
+            return
+        self.door_monitor = DoorMonitor(
+            kodiutils.get_setting("ha-url"),
+            kodiutils.get_setting("ha-token"),
+            kodiutils.get_setting("ha-door"),
+            lambda state: self.setProperty("door-state", state))
+        self.door_monitor.start()
 
     def set_user_picture_info(self, image):
         """Show a local photo's caption and photographer on the info lines."""
@@ -428,6 +443,8 @@ class Kaster(xbmcgui.WindowXMLDialog):
 
     def exit(self):
         self._isactive = False
+        if self.door_monitor:
+            self.door_monitor.stop()
         # Delete the monitor from memory so we can gracefully remove
         # the screensaver window from memory too
         if self.exit_monitor:

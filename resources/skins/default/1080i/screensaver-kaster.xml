@@ -80,12 +80,28 @@
                     <visible>Weather.IsFetched+!String.IsEqual(Window.Property(hide-weather-info),"true")</visible>
                 </control>
                 <control type="image">
-                    <description>Door icon</description>
+                    <description>Door icon, open</description>
                     <align>right</align>
                     <width>60</width>
-                    <height>80</height>
-                    <texture>kaster-door.png</texture>
-                    <visible>!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                    <height>90</height>
+                    <texture>kaster-door-open.png</texture>
+                    <visible>String.IsEqual(Window.Property(door-state),"open")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="image">
+                    <description>Door icon, closed</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>90</height>
+                    <texture>kaster-door-closed.png</texture>
+                    <visible>String.IsEqual(Window.Property(door-state),"closed")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="image">
+                    <description>Door icon, unknown</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>90</height>
+                    <texture>kaster-door-unknown.png</texture>
+                    <visible>String.IsEqual(Window.Property(door-state),"unknown")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
                 </control>
                 <control type="label">
                     <description>Time</description>

@@ -135,3 +135,39 @@ msgstr ""
 msgctxt "#32029"
 msgid "No photo sources configured"
 msgstr ""
+
+msgctxt "#32030"
+msgid "Home Assistant"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Show a door's state beside the clock"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Shows an open or closed door icon, following a Home Assistant door sensor. The icon is hidden together with the clock."
+msgstr ""
+
+msgctxt "#32033"
+msgid "Home Assistant address"
+msgstr ""
+
+msgctxt "#32034"
+msgid "For example http://homeassistant.local:8123"
+msgstr ""
+
+msgctxt "#32035"
+msgid "Access token"
+msgstr ""
+
+msgctxt "#32036"
+msgid "Create a long-lived access token in your Home Assistant user profile, under Security. It is stored unencrypted on this device."
+msgstr ""
+
+msgctxt "#32037"
+msgid "Door"
+msgstr ""
+
+msgctxt "#32038"
+msgid "The door's name in Home Assistant, or its entity ID, such as binary_sensor.front_door."
+msgstr ""
