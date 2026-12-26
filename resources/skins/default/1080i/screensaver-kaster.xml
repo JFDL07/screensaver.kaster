@@ -79,6 +79,14 @@
                     <texture>icons/$INFO[Weather.fanartcode].png</texture>
                     <visible>Weather.IsFetched+!String.IsEqual(Window.Property(hide-weather-info),"true")</visible>
                 </control>
+                <control type="image">
+                    <description>Door icon</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>80</height>
+                    <texture>kaster-door.png</texture>
+                    <visible>!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
                 <control type="label">
                     <description>Time</description>
                     <align>left</align>
