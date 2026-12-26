@@ -7,6 +7,7 @@ OUTPUT_DIR is a checkout of the "kodi-repo" branch. Zips of earlier versions
 are kept there. A version that is already published is never changed, since
 Kodi would not notice: raise the version in addon.xml instead.
 """
+import glob
 import hashlib
 import io
 import os
@@ -17,6 +18,17 @@ import zipfile
 
 # Folder of each add-on in this repository, "" being the root.
 ADDONS = ("", "repository/repository.jfdl07")
+
+# Kodi can open this page as a web source, to install the repository add-on.
+# It only lists links whose text is the file name, followed by other text.
+INDEX_PAGE = """<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>JFDL07 Repository for Kodi</title></head>
+<body>
+<a href="{0}">{0}</a> - install this file in Kodi
+</body>
+</html>
+"""
 
 
 def git(*args):
@@ -67,6 +79,15 @@ def main(output):
     for path, data in zips:
         write_with_hash(path, data)
     write_with_hash(os.path.join(output, "addons.xml"), addons)
+    # GitHub Pages serves the repository add-on from the top folder.
+    for old in glob.glob(os.path.join(glob.escape(output), "repository.*.zip")):
+        os.remove(old)
+    path, data = zips[-1]
+    with open(os.path.join(output, os.path.basename(path)), "wb") as copy:
+        copy.write(data)
+    with open(os.path.join(output, "index.html"), "w", newline="\n") as page:
+        page.write(INDEX_PAGE.format(os.path.basename(path)))
+    open(os.path.join(output, ".nojekyll"), "w").close()
     # Git must not convert line endings here, or the hashes would not match.
     with open(os.path.join(output, ".gitattributes"), "w") as attributes:
         attributes.write("* -text")
