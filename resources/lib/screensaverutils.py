@@ -18,7 +18,7 @@ import json
 # small header is enough and keeps network shares responsive.
 METADATA_READ_SIZE = 131072
 
-IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg')
+IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.heic', '.heif')
 
 
 class ScreenSaverUtils:

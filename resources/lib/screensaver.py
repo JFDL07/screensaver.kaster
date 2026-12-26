@@ -267,8 +267,14 @@ class Kaster(xbmcgui.WindowXMLDialog):
         # Check if we have images to append
         if mode == 1 or (mode == 2 and not override):
             if kodiutils.get_setting("my-pictures-folder") and xbmcvfs.exists(kodiutils.translate_path(kodiutils.get_setting("my-pictures-folder"))):
-                for image in self.utils.get_own_pictures(kodiutils.get_setting("my-pictures-folder")):
-                    self.images.append(image)
+                own_images = list(self.utils.get_own_pictures(kodiutils.get_setting("my-pictures-folder")))
+                # Show as many online photos as personal ones, otherwise the
+                # much longer online lists crowd out a small personal folder.
+                # A new random selection is made each time the list runs out.
+                if own_images and len(own_images) < len(self.images):
+                    shuffle(self.images)
+                    del self.images[len(own_images):]
+                self.images.extend(own_images)
             else:
                 if not override:  # do not go into recursion loop
                     return self.get_images(override=True)
