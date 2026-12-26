@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="screensaver.kaster" name="Kaster" version="1.4.1" provider-name="guss77">
+<addon id="screensaver.kaster.jfdl07" name="Kaster (JFDL07)" version="1.4.2" provider-name="enen92, guss77, JFDL07">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="script.module.requests" version="2.22.0"/>
@@ -8,8 +8,7 @@
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
-		<source>https://github.com/guss77/screensaver.kaster</source>
-		<forum>https://forum.kodi.tv/showthread.php?tid=319709</forum>
+		<source>https://github.com/JFDL07/screensaver.kaster</source>
 		<summary lang="en_GB">A chromecast-like screensaver for Kodi</summary>
 		<summary lang="pt_PT">Um screensaver idêntico ao screensaver original chromecast</summary>
 		<summary lang="es_ES">Un protector de pantalla tipo Chromecast para Kodi</summary>
@@ -20,12 +19,10 @@
 		<description lang="es_ES">Muestra bellas imágenes como las del protector de pantalla de chromecast. También puede mostrar sus propias fotos junto con su respectiva información.</description>
 		<description lang="nl_NL">Toon prachtige afbeeldingen afkomstig van de Chromecast screensaver. Je kunt ook je eigen foto's tonen met al hun informatie.</description>
 		<description lang="fr_FR">Affichez de jolies images provenant de l’écran de veille de Chromecast. Vous pouvez aussi afficher vos propres images avec leurs informations respectives.</description>
-		<news>v1.4.1 (1/12/2026)
-			[new] Support user configurable additional online picture lists
-			[new] Optional Unsplash support (requires a user's API key)
-			[new] Break out the online sources to individual controls, so the user can pick any of: "Google" (the original hard-coded image list), "Chromecast Ambient" (the new online image list that scrapes Chromecast Ambient Home Page) and "Unsplash" (Use user's API key to load random landscape pictures from Unsplash.com), and whatever additional online custom picture list they add
-			[fix] When no photos are available, show the black background with an explanation text.
-			[fix] Default black background to "yes" - the old default would be that the Kodi interface would show below the image (or if there is no image) and that was just weird. If you want that behavior - it's OK to turn "Black Background" off, but you need to want it.
+		<news>v1.4.2 (26/12/2026)
+			[new] Show whether a Home Assistant door is open or closed, beside the clock
+			[new] Show as many online photos as personal ones when both are used
+			[new] Accept .heic and .heif files in the personal photos folder
 		</news>
 		<assets>
 			<icon>resources/images/icon.png</icon>

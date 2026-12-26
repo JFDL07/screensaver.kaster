@@ -1,3 +1,8 @@
+v1.4.2 (26/12/2026)
+- [new] Show whether a Home Assistant door is open or closed, beside the clock
+- [new] Show as many online photos as personal ones when both are used
+- [new] Accept .heic and .heif files in the personal photos folder
+
 v1.4.1 (30/11/2026)
 - [new] Support user configurable additional online picture lists
 - [new] Optional Unsplash support (requires a user's API key)

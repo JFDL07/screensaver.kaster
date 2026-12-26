@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings version="1">
-    <section id="screensaver.kaster">
+    <section id="screensaver.kaster.jfdl07">
         <category id="32002" label="32002">
             <group id="1" label="">
                 <setting id="wait-time-before-changing-image" type="integer" label="32008">

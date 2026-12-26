@@ -2,3 +2,5 @@
 .gitattributes export-ignore
 .github export-ignore
 tools export-ignore
+repository export-ignore
+Makefile export-ignore

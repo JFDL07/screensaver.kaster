@@ -1,5 +1,19 @@
 # screensaver.kaster
 
+This is JFDL07's version of [guss77's Kaster](https://github.com/guss77/screensaver.kaster). It adds a Home Assistant door status beside the clock, an equal mix of online and personal photos (from [adamantivm's fork](https://github.com/adamantivm/screensaver.kaster)) and support for `.heic` files.
+
+## Installing with automatic updates
+
+1. In Kodi, allow "Unknown sources" in Settings → System → Add-ons.
+2. Download [repository.jfdl07-1.0.0.zip](https://raw.githubusercontent.com/JFDL07/screensaver.kaster/kodi-repo/repository.jfdl07/repository.jfdl07-1.0.0.zip) and choose "Install from zip file".
+3. Choose "Install from repository" → JFDL07 Repository → Look and feel → Screensaver → Kaster (JFDL07).
+
+It is a separate add-on from the official Kaster, with its own settings.
+
+## Releasing a new version
+
+Raise the version in `addon.xml` and push to the `release` branch. GitHub Actions then runs `tools/build_repo.py` and publishes the result on the `kodi-repo` branch.
+
 A chromecast-like screensaver for Kodi
 
 ![logo](https://github.com/guss77/screensaver.kaster/raw/master/resources/images/icon.png)
