@@ -52,9 +52,10 @@
         </control>
         <control type="group">
             <orientation>vertical</orientation>
-            <top>830</top>
-            <right>125</right>
+            <top>890</top>
+            <right>60</right>
             <control type="grouplist">
+                <top>74</top>
                 <orientation>horizontal</orientation>
                 <align>right</align>
                 <control type="label" id="32502">
@@ -80,6 +81,47 @@
                     <visible>Weather.IsFetched+!String.IsEqual(Window.Property(hide-weather-info),"true")</visible>
                 </control>
                 <control type="image">
+                    <description>Alarm icon, disarmed</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>90</height>
+                    <texture>kaster-alarm-disarmed.png</texture>
+                    <visible>String.IsEqual(Window.Property(alarm-state),"disarmed")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="image">
+                    <description>Alarm icon, arming</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>90</height>
+                    <texture>kaster-alarm-arming.png</texture>
+                    <visible>String.IsEqual(Window.Property(alarm-state),"arming")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="image">
+                    <description>Alarm icon, armed</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>90</height>
+                    <texture>kaster-alarm-armed.png</texture>
+                    <visible>String.IsEqual(Window.Property(alarm-state),"armed")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="image">
+                    <description>Alarm icon, triggered</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>90</height>
+                    <texture>kaster-alarm-triggered.png</texture>
+                    <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="true">Conditional</animation>
+                    <visible>String.IsEqual(Window.Property(alarm-state),"triggered")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="image">
+                    <description>Alarm icon, unknown</description>
+                    <align>right</align>
+                    <width>60</width>
+                    <height>90</height>
+                    <texture>kaster-alarm-unknown.png</texture>
+                    <visible>String.IsEqual(Window.Property(alarm-state),"unknown")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="image">
                     <description>Door icon, open</description>
                     <align>right</align>
                     <width>60</width>
@@ -102,6 +144,13 @@
                     <height>90</height>
                     <texture>kaster-door-unknown.png</texture>
                     <visible>String.IsEqual(Window.Property(door-state),"unknown")+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
+                </control>
+                <control type="label">
+                    <description>Gap between the door and the time</description>
+                    <width>7</width>
+                    <height>90</height>
+                    <label></label>
+                    <visible>!String.IsEmpty(Window.Property(door-state))+!String.IsEqual(Window.Property(hide-clock-info),"true")</visible>
                 </control>
                 <control type="label">
                     <description>Time</description>
@@ -175,7 +224,7 @@
                 <font>font13</font>
                 <shadowcolor>FF000000</shadowcolor>
                 <textcolor>whitesmoke</textcolor>
-                <top>90</top>
+                <top>0</top>
                 <right>0</right>
                 <height>30</height>
                 <width>1000</width>
@@ -189,7 +238,7 @@
                 <font>font13</font>
                 <shadowcolor>FF000000</shadowcolor>
                 <textcolor>whitesmoke</textcolor>
-                <top>130</top>
+                <top>40</top>
                 <right>0</right>
                 <height>30</height>
                 <width>1000</width>

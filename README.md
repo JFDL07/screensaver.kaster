@@ -1,6 +1,6 @@
 # screensaver.kaster
 
-This is JFDL07's version of [guss77's Kaster](https://github.com/guss77/screensaver.kaster). It adds a Home Assistant door status beside the clock, an equal mix of online and personal photos (from [adamantivm's fork](https://github.com/adamantivm/screensaver.kaster)) and support for `.heic` files.
+This is JFDL07's version of [guss77's Kaster](https://github.com/guss77/screensaver.kaster). It adds Home Assistant door and alarm status beside the clock, an equal mix of online and personal photos (from [adamantivm's fork](https://github.com/adamantivm/screensaver.kaster)) and support for `.heic` files.
 
 ## Installing with automatic updates
 

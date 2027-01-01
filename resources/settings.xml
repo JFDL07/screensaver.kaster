@@ -123,7 +123,12 @@
                         <allowempty>true</allowempty>
                     </constraints>
                     <dependencies>
-                        <dependency type="enable" setting="ha-door-enabled" operator="is">true</dependency>
+                        <dependency type="enable">
+                            <or>
+                                <condition setting="ha-door-enabled" operator="is">true</condition>
+                                <condition setting="ha-alarm-enabled" operator="is">true</condition>
+                            </or>
+                        </dependency>
                     </dependencies>
                     <control type="edit" format="string"/>
                 </setting>
@@ -133,7 +138,12 @@
                         <allowempty>true</allowempty>
                     </constraints>
                     <dependencies>
-                        <dependency type="enable" setting="ha-door-enabled" operator="is">true</dependency>
+                        <dependency type="enable">
+                            <or>
+                                <condition setting="ha-door-enabled" operator="is">true</condition>
+                                <condition setting="ha-alarm-enabled" operator="is">true</condition>
+                            </or>
+                        </dependency>
                     </dependencies>
                     <control type="edit" format="string">
                         <hidden>true</hidden>
@@ -146,6 +156,20 @@
                     </constraints>
                     <dependencies>
                         <dependency type="enable" setting="ha-door-enabled" operator="is">true</dependency>
+                    </dependencies>
+                    <control type="edit" format="string"/>
+                </setting>
+                <setting id="ha-alarm-enabled" type="boolean" label="32039" help="32040">
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="ha-alarm" type="string" label="32041" help="32042">
+                    <default/>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="ha-alarm-enabled" operator="is">true</dependency>
                     </dependencies>
                     <control type="edit" format="string"/>
                 </setting>

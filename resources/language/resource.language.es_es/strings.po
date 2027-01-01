@@ -171,3 +171,19 @@ msgstr "Puerta"
 msgctxt "#32038"
 msgid "The door's name in Home Assistant, or its entity ID, such as binary_sensor.front_door."
 msgstr "El nombre de la puerta en Home Assistant o su ID de entidad, como binary_sensor.front_door."
+
+msgctxt "#32039"
+msgid "Show the alarm's state beside the clock"
+msgstr "Mostrar el estado de la alarma junto al reloj"
+
+msgctxt "#32040"
+msgid "Shows whether the Home Assistant alarm is armed. Uses the address and token above. The icon is hidden together with the clock."
+msgstr "Muestra si la alarma de Home Assistant está activada. Usa la dirección y el token de arriba. El icono se oculta junto con el reloj."
+
+msgctxt "#32041"
+msgid "Alarm"
+msgstr "Alarma"
+
+msgctxt "#32042"
+msgid "The alarm's name in Home Assistant, or its entity ID. Leave empty to follow every alarm panel together."
+msgstr "El nombre de la alarma en Home Assistant o su ID de entidad. Déjalo vacío para seguir todos los paneles de alarma juntos."

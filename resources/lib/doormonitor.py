@@ -39,8 +39,10 @@ class AccessDenied(Exception):
 class DoorMonitor(threading.Thread):
     """Polls Home Assistant and reports door state changes to a callback."""
 
+    thread_name = "kaster-door-monitor"
+
     def __init__(self, url, token, door, on_change):
-        super().__init__(name="kaster-door-monitor", daemon=True)
+        super().__init__(name=self.thread_name, daemon=True)
         self._url = url.strip().rstrip("/")
         self._token = token.strip()
         self._door = door.strip()
@@ -54,8 +56,8 @@ class DoorMonitor(threading.Thread):
 
     def run(self):
         self._report(STATE_UNKNOWN)
-        if not (self._url and self._token and self._door):
-            self._log("Home Assistant address, token or door is not configured")
+        if not self._configured():
+            self._log("%s: Home Assistant is not fully configured" % self.name)
             return
         failures = 0
         while not self._stop_event.is_set():
@@ -81,6 +83,9 @@ class DoorMonitor(threading.Thread):
                               % type(error).__name__)
                     self._report(STATE_UNKNOWN)
             self._stop_event.wait(interval)
+
+    def _configured(self):
+        return bool(self._url and self._token and self._door)
 
     def _read_state(self):
         if self._entity_id is None:

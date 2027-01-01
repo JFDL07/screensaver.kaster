@@ -18,6 +18,7 @@ import xbmcgui
 import xbmcaddon
 import xbmcvfs
 from . import kodiutils
+from .alarmmonitor import AlarmMonitor
 from .doormonitor import DoorMonitor
 from random import randint, shuffle
 from .screensaverutils import ScreenSaverUtils
@@ -80,6 +81,7 @@ class Kaster(xbmcgui.WindowXMLDialog):
         self.online_disabled_at = 0.0
         self.no_sources_shown = False
         self.door_monitor = None
+        self.alarm_monitor = None
         self.set_property()
         self.utils = ScreenSaverUtils()
 
@@ -94,6 +96,7 @@ class Kaster(xbmcgui.WindowXMLDialog):
         self.no_sources_label = self.getControl(32505)
 
         self._start_door_monitor()
+        self._start_alarm_monitor()
 
         # Start the image display loop; it loads images on its first pass.
         if self.exit_monitor:
@@ -213,6 +216,19 @@ class Kaster(xbmcgui.WindowXMLDialog):
             kodiutils.get_setting("ha-door"),
             lambda state: self.setProperty("door-state", state))
         self.door_monitor.start()
+
+    def _start_alarm_monitor(self):
+        """Follow the Home Assistant alarm, if enabled."""
+        # On by default, but only once Home Assistant has been set up.
+        if (not kodiutils.get_setting_as_bool("ha-alarm-enabled") or
+                not kodiutils.get_setting("ha-token")):
+            return
+        self.alarm_monitor = AlarmMonitor(
+            kodiutils.get_setting("ha-url"),
+            kodiutils.get_setting("ha-token"),
+            kodiutils.get_setting("ha-alarm"),
+            lambda state: self.setProperty("alarm-state", state))
+        self.alarm_monitor.start()
 
     def set_user_picture_info(self, image):
         """Show a local photo's caption and photographer on the info lines."""
@@ -451,6 +467,8 @@ class Kaster(xbmcgui.WindowXMLDialog):
         self._isactive = False
         if self.door_monitor:
             self.door_monitor.stop()
+        if self.alarm_monitor:
+            self.alarm_monitor.stop()
         # Delete the monitor from memory so we can gracefully remove
         # the screensaver window from memory too
         if self.exit_monitor:
