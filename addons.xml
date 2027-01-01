@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="screensaver.kaster.jfdl07" name="Kaster (JFDL07)" version="1.4.2" provider-name="enen92, guss77, JFDL07">
+<addon id="screensaver.kaster.jfdl07" name="Kaster (JFDL07)" version="1.4.3" provider-name="enen92, guss77, JFDL07">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="script.module.requests" version="2.22.0"/>
@@ -20,10 +20,9 @@
 		<description lang="es_ES">Muestra bellas imágenes como las del protector de pantalla de chromecast. También puede mostrar sus propias fotos junto con su respectiva información.</description>
 		<description lang="nl_NL">Toon prachtige afbeeldingen afkomstig van de Chromecast screensaver. Je kunt ook je eigen foto's tonen met al hun informatie.</description>
 		<description lang="fr_FR">Affichez de jolies images provenant de l’écran de veille de Chromecast. Vous pouvez aussi afficher vos propres images avec leurs informations respectives.</description>
-		<news>v1.4.2 (26/12/2026)
-			[new] Show whether a Home Assistant door is open or closed, beside the clock
-			[new] Show as many online photos as personal ones when both are used
-			[new] Accept .heic and .heif files in the personal photos folder
+		<news>v1.4.3 (31/12/2026)
+			[new] Show whether the Home Assistant alarm is armed, beside the clock
+			[new] Move the clock row to the bottom right corner, with the photo caption above it
 		</news>
 		<assets>
 			<icon>resources/images/icon.png</icon>
